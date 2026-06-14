@@ -1,0 +1,22 @@
+services:
+  mini-vault:
+    build: .
+    image: mini-vault:latest
+    # Loopback only by default. For internal network exposure, set
+    # MINI_VAULT_TLS=true and mount cert/key, then change ports to "8200:8200".
+    ports:
+      - "127.0.0.1:8200:8200"
+    environment:
+      MINI_VAULT_ADDR: "0.0.0.0:8200"
+      MINI_VAULT_TOKENS: ${MINI_VAULT_TOKENS:?MINI_VAULT_TOKENS must be set}
+      MINI_VAULT_STORE: /data/secrets.json
+      MINI_VAULT_SEED: /seed/seed.json
+      MINI_VAULT_MASTER_KEY: ${MINI_VAULT_MASTER_KEY:-}
+      MINI_VAULT_LOG_FORMAT: json
+    volumes:
+      - mini-vault-data:/data
+      - ./seed:/seed:ro
+    restart: unless-stopped
+
+volumes:
+  mini-vault-data:

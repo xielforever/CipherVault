@@ -1,0 +1,13 @@
+# Compiled binary
+/mini-vault
+/mini-vault.exe
+
+# Runtime data — never commit secrets
+/secrets.json
+/secrets.*.json
+/secrets.enc.json
+/seed.json
+/.env
+
+# Test / scratch
+*.tmp

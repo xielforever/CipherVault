@@ -1,0 +1,9 @@
+{
+  "secret/data/drift/conn1": {
+    "password": "dev-password-12345",
+    "username": "drift",
+    "host": "127.0.0.1",
+    "port": "5432",
+    "database": "drift"
+  }
+}

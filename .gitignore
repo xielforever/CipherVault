@@ -18,3 +18,7 @@
 /*.pem
 tls.*
 
+# Local-only handoff doc — contains real token, never commit
+/HANDOFF.md
+/HANDOFF.*.md
+

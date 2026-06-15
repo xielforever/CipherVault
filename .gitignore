@@ -11,3 +11,10 @@
 
 # Test / scratch
 *.tmp
+
+# Generated TLS material (scripts/gen-tls.sh) — never commit keys
+/*.crt
+/*.key
+/*.pem
+tls.*
+
